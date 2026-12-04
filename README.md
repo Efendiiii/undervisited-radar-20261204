@@ -30,4 +30,5 @@ a ranked shortlist of game ids to `<id>.out`.
 `node main.ts` with `MAKEFUN_INPUT_DIR` (default `/input`) holding one
 `.in` snapshot and `MAKEFUN_OUTPUT_DIR` (default `/output`) for the
 `<id>.out` result. Node standard library only; no network, no randomness,
-no dates — running twice on the same input is byte-identical.
+no dates — running twice on the same input is byte-identical. The ranked
+shortlist holds 2–10 game ids, fewest when few games clear the bar.

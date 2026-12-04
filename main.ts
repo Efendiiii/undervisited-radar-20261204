@@ -1,6 +1,8 @@
 // Undervisited Radar: rank the next Roblox breakout.
 // Offline, deterministic, Node stdlib only. Reads one .in snapshot,
 // writes {"ranked": [...]} to $MAKEFUN_OUTPUT_DIR/<id>.out.
+// Strategy v5: exponential-growth projection with a fading-spike trap,
+// a quality multiplier, and a breakout-free-week guard.
 
 import * as fs from "node:fs";
 import * as path from "node:path";
@@ -45,6 +47,8 @@ function clamp(x: number, lo: number, hi: number): number {
 }
 
 // Theil-Sen slope of log(value) vs day index, non-zero days only.
+// Robust to one-day outliers: the median pairwise slope ignores spikes
+// that a least-squares fit would chase.
 function theilSenSlope(idx: number[], logVals: number[]): number {
   const slopes: number[] = [];
   for (let i = 0; i < idx.length; i++) {
